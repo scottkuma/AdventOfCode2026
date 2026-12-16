@@ -3,10 +3,10 @@ from pathlib import Path
 from collections import Counter
 
 def fill_out_waypoints(in_str, seq_to_add = "roygbv"):
-	out_str = in_str
-	while len(out_str) < len(seq_to_add) + 1:
-		out_str = out_str + seq_to_add
-	return out_str
+    out_str = in_str
+    while len(out_str) < len(seq_to_add) + 1:
+        out_str = out_str + seq_to_add
+    return out_str
 
 
 
@@ -33,41 +33,41 @@ dist_traveled = 0
 
 while len(program) > 0:
 
-	# Make sure there are enough spots in the repeating waypoints
-	waypoints = fill_out_waypoints(waypoints,"roygbv")
+    # Make sure there are enough spots in the repeating waypoints
+    waypoints = fill_out_waypoints(waypoints,"roygbv")
 
-	# set the current position (Position 0) to "^" to eliminate it from "find" contention
-	# equivalent of ^ plus slice from position 1 onward
-	curr_waypoint = str(waypoints[0])
-	waypoints = "^" + waypoints[1:]
+    # set the current position (Position 0) to "^" to eliminate it from "find" contention
+    # equivalent of ^ plus slice from position 1 onward
+    curr_waypoint = str(waypoints[0])
+    waypoints = "^" + waypoints[1:]
 
-	# Print current situation
-	print(f"\nCurrently on {curr_waypoint}")
-	print(f"Next WPs on track = {waypoints}")
+    # Print current situation
+    print(f"\nCurrently on {curr_waypoint}")
+    print(f"Next WPs on track = {waypoints}")
 
-	# Get counts of remaining program colors:
-	counts = Counter(program)
+    # Get counts of remaining program colors:
+    counts = Counter(program)
 
-	max_dist = 0
-	max_color = ""
-	print("Getting Distances:")
-	for c in counts:
-		dist_to_c = waypoints.find(c)
-		print("  ",c, dist_to_c)
-		if dist_to_c  > max_dist:
-			max_dist = dist_to_c
-			max_color = c
+    max_dist = 0
+    max_color = ""
+    print("Getting Distances:")
+    for c in counts:
+        dist_to_c = waypoints.find(c)
+        print("  ",c, dist_to_c)
+        if dist_to_c  > max_dist:
+            max_dist = dist_to_c
+            max_color = c
 
-	print(f"Max is {max_color} at dist {max_dist}")
-	pos += max_dist
-	dist_traveled += abs(max_dist)
-	program_as_executed.append(program.pop(program.index(max_color)))
+    print(f"Max is {max_color} at dist {max_dist}")
+    pos += max_dist
+    dist_traveled += abs(max_dist)
+    program_as_executed.append(program.pop(program.index(max_color)))
 
-	print(f"Program As Executed: {"".join(program_as_executed)}")
-	print(f"Remaining Program: {program}\n\n")
-	
-	# drop waypoints before current location
-	waypoints = waypoints[max_dist:]
+    print(f"Program As Executed: {"".join(program_as_executed)}")
+    print(f"Remaining Program: {program}\n\n")
+
+    # drop waypoints before current location
+    waypoints = waypoints[max_dist:]
 
 print("\n\n\n","*" * 10,"\n\n")
 
